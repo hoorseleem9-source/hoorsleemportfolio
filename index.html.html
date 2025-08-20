@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoor Sleem | Data Analyst Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-navy: #0A192F;
+            --maroon: #8B1E3F;
+            --light-maroon: #A3264B;
+            --light-gray: #D9D9D9;
+            --pink: #E75480;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-navy);
+            color: white;
+            scroll-behavior: smooth;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(10,25,47,0.9) 0%, rgba(139,30,63,0.7) 100%);
+        }
+        
+        .skill-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .project-card {
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(139,30,63,0.3);
+            border: 1px solid var(--maroon);
+        }
+        
+        .btn-primary {
+            background-color: var(--maroon);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--light-maroon);
+            transform: scale(1.05);
+        }
+        
+        .btn-secondary {
+            border: 2px solid var(--maroon);
+            color: var(--maroon);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--maroon);
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: var(--maroon);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+   <!-- Floating Support Button -->
+<div class="whatsapp-float">
+  <a href="mailto:hoorseleem@gmail.com" 
+     class="btn-primary px-8 py-3 rounded-full font-medium text-lg inline-flex items-center">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-pink-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+              d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 
+                 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 
+                 2 0 00-2 2v10a2 2 0 002 2z" />
+    </svg>
+    Email for Support
+  </a>
+</div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-opacity-90 bg-gray-900 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-pink-500">Hoor<span class="text-white">Sleem</span></a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="nav-link text-white">Home</a>
+                <a href="#about" class="nav-link text-white">About</a>
+                <a href="#projects" class="nav-link text-white">Projects</a>
+                <a href="#services" class="nav-link text-white">Services</a>
+                <a href="#contact" class="nav-link text-white">Contact</a>
+                <a href="https://wa.me/201225367105?text=Hi%20Hoor%2C%20I%27d%20love%20to%20work%20with%20you" 
+                   class="btn-primary px-6 py-2 rounded-full font-medium">WhatsApp</a>
+            </div>
+            <button class="md:hidden text-white focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient min-h-screen flex items-center justify-center pt-32 px-6">
+        <div class="container mx-auto flex flex-col md:flex-row items-center justify-between">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h1 class="text-4xl md:text-6xl font-bold mb-4">Hi, I'm <span class="text-pink-500">Hoor Sleem</span></h1>
+                <h2 class="text-2xl md:text-3xl font-medium mb-6">Data Analyst</h2>
+                <p class="text-lg md:text-xl text-gray-300 mb-10">"Business student passionate about data analysis and problem-solving."</p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#projects" class="btn-primary px-8 py-3 rounded-full font-medium text-lg">View Work</a>
+                    <a href="https://wa.me/201225367105?text=Hi%20Hoor%2C%20I%27d%20love%20to%20work%20with%20you" 
+                       class="btn-secondary px-8 py-3 rounded-full font-medium text-lg">Contact on WhatsApp</a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <img src="hoor.jpg.jpg" alt="Profile image of Hoor Sleem, a professional data analyst" 
+                     class="rounded-full border-4 border-pink-500 floating w-64 h-64 md:w-80 md:h-80 object-cover">
+            </div>
+
+
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-6">
+        <div class="container mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold mb-16 text-center">About <span class="text-pink-500">Me</span></h2>
+            
+            <div class="flex flex-col md:flex-row gap-12">
+                <div class="md:w-1/2">
+                    <h3 class="text-2xl font-semibold mb-6">Who Am I?</h3>
+                    <p class="text-gray-300 mb-6">
+                        I'm a third-year Business student majoring in Public Policy Information Systems. I'm passionate about data analysis and how it drives smarter business decisions.
+                    </p>
+                    <p class="text-gray-300 mb-6">
+                        My interests span data analysis, business development, marketing, photography, and graphic design. Through coursework and training, I've gained hands-on experience with tools and workflows that turn raw data into clear, actionable insights.
+                    </p>
+                    <p class="text-gray-300">
+                        I stand out for my ability to simplify complex ideas, adapt quickly, and work well under pressure while communicating clearly with both technical and non-technical audiences.
+                    </p>
+                </div>
+                
+                <div class="md:w-1/2">
+                    <h3 class="text-2xl font-semibold mb-6">My <span class="text-pink-500">Skills</span></h3>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                        <div class="skill-card p-4 rounded-lg">
+                            <div class="text-pink-500 font-medium">Microsoft Office</div>
+                            <div class="text-xs text-gray-400">Word, Excel, PowerPoint, Outlook</div>
+                        </div>
+                        <div class="skill-card p-4 rounded-lg">
+                            <div class="text-pink-500 font-medium">Power BI</div>
+                            <div class="text-xs text-gray-400">Data Visualization</div>
+                        </div>
+                        <div class="skill-card p-4 rounded-lg">
+                            <div class="text-pink-500 font-medium">Photoshop</div>
+                            <div class="text-xs text-gray-400">Graphic Design</div>
+                        </div>
+                        <div class="skill-card p-4 rounded-lg">
+                            <div class="text-pink-500 font-medium">Critical Thinking</div>
+                            <div class="text-xs text-gray-400">Problem Solving</div>
+                        </div>
+                        <div class="skill-card p-4 rounded-lg">
+                            <div class="text-pink-500 font-medium">Communication</div>
+                            <div class="text-xs text-gray-400">Persuasion</div>
+                        </div>
+                        <div class="skill-card p-4 rounded-lg">
+                            <div class="text-pink-500 font-medium">Teamwork</div>
+                            <div class="text-xs text-gray-400">Collaboration</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 px-6 bg-gray-900">
+        <div class="container mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold mb-16 text-center">My <span class="text-pink-500">Projects</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card p-6 rounded-xl">
+                    <div class="mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d21925c4-9d78-4c66-9995-6317de2d9df4.png" alt="Data analysis dashboard showing business metrics" class="rounded-lg w-full">
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Sales Analysis Dashboard</h3>
+                    <p class="text-gray-300 mb-4">Created an interactive Power BI dashboard showing sales trends and KPIs for a retail business.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-gray-800 text-xs px-3 py-1 rounded-full">Power BI</span>
+                        <span class="bg-gray-800 text-xs px-3 py-1 rounded-full">Excel</span>
+                        <span class="bg-gray-800 text-xs px-3 py-1 rounded-full">Data Visualization</span>
+                    </div>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-pink-500 hover:text-pink-400 text-sm font-medium">View Live</a>
+                        <a href="https://wa.me/201225367105?text=Hi%20Hoor%2C%20I%20saw%20your%20Sales%20Analysis%20Dashboard%20project%20and%20I%27d%20love%20to%20discuss%20it" class="text-gray-400 hover:text-white text-sm font-medium">Discuss on WhatsApp</a>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="project-card p-6 rounded-xl">
+                    <div class="mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c88ce4e1-3f78-4f01-9ad0-d596c6d69812.png" alt="Marketing campaign performance report with charts" class="rounded-lg w-full">
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Marketing Campaign Analysis</h3>
+                    <p class="text-gray-300 mb-4">Analyzed and visualized the performance of a digital marketing campaign using Excel and PowerPoint.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-gray-800 text-xs px-3 py-1 rounded-full">Excel</span>
+                        <span class="bg-gray-800 text-xs px-3 py-1 rounded-full">PowerPoint</span>
+                        <span class="bg-gray-800 text-xs px-3 py-1 rounded-full">Data Analysis</span>
+                    </div>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-pink-500 hover:text-pink-400 text-sm font-medium">View Report</a>
+                        <a href="https://wa.me/201225367105?text=Hi%20Hoor%2C%20I%20saw%20your%20Marketing%20Campaign%20Analysis%20project%20and%20I%27d%20love%20to%20discuss%20it" class="text-gray-400 hover:text-white text-sm font-medium">Discuss on WhatsApp</a>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="project-card p-6 rounded-xl">
+                    <div class="mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/145b120f-f1e0-48ab-928f-0dfc780fe572.png" alt="Graphic design portfolio showing branding materials" class="rounded-lg w-full">
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Branding Package Design</h3>
+                    <p class="text-gray-300 mb-4">Created comprehensive branding materials for a startup including logo, business cards, and social media templates.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-gray-800 text-xs px-3 py-1 rounded-full">Photoshop</span>
+                        <span class="bg-gray-800 text-xs px-3 py-1 rounded-full">Illustrator</span>
+                        <span class="bg-gray-800 text-xs px-3 py-1 rounded-full">Graphic Design</span>
+                    </div>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-pink-500 hover:text-pink-400 text-sm font-medium">View Portfolio</a>
+                        <a href="https://wa.me/201225367105?text=Hi%20Hoor%2C%20I%20saw%20your%20Branding%20Package%20Design%20project%20and%20I%27d%20love%20to%20discuss%20it" class="text-gray-400 hover:text-white text-sm font-medium">Discuss on WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 px-6">
+        <div class="container mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold mb-16 text-center">My <span class="text-pink-500">Services</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="project-card p-8 rounded-xl">
+                    <div class="text-pink-500 text-4xl mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Data Analysis & Business Insights</h3>
+                    <p class="text-gray-300">Turning raw data into clear, actionable insights that drive business decisions.</p>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="project-card p-8 rounded-xl">
+                    <div class="text-pink-500 text-4xl mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m6 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Power BI Dashboards</h3>
+                    <p class="text-gray-300">Interactive data visualization dashboards that bring your data to life.</p>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="project-card p-8 rounded-xl">
+                    <div class="text-pink-500 text-4xl mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485-4.242 1.414-1.414-4.242L11 7.343z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Graphic Design</h3>
+                    <p class="text-gray-300">Professional visuals, presentations, and branding materials using Photoshop and Canva.</p>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="project-card p-8 rounded-xl">
+                    <div class="text-pink-500 text-4xl mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Translation Services</h3>
+                    <p class="text-gray-300">Accurate, context-aware translations between English and Arabic.</p>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="project-card p-8 rounded-xl">
+                    <div class="text-pink-500 text-4xl mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Digital Marketing</h3>
+                    <p class="text-gray-300">Comprehensive social media, online ads, and content strategies.</p>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="project-card p-8 rounded-xl">
+                    <div class="text-pink-500 text-4xl mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Offline Marketing</h3>
+                    <p class="text-gray-300">Professional flyers, brochures, and promotional campaign materials.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-6 bg-gray-900">
+        <div class="container mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold mb-16 text-center">Get In <span class="text-pink-500">Touch</span></h2>
+            
+            <div class="flex flex-col md:flex-row gap-12">
+                <div class="md:w-1/2">
+                    <h3 class="text-2xl font-semibold mb-6">Contact Information</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="text-pink-500 mt-1 mr-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-medium">Email</h4>
+                                <a href="mailto:hoorseleem@gmail.com" class="text-gray-300 hover:text-pink-500">hoorseleem@gmail.com</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="text-pink-500 mt-1 mr-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-medium">WhatsApp</h4>
+                                <a href="https://wa.me/201225367105?text=Hi%20Hoor%2C%20I%27d%20love%20to%20work%20with%20you" class="text-gray-300 hover:text-pink-500">+201225367105</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-12">
+                        <a href="https://wa.me/201225367105?text=Hi%20Hoor%2C%20I%27d%20love%20to%20work%20with%20you" class="btn-primary px-8 py-3 rounded-full font-medium text-lg inline-flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                            </svg>
+                            Message on WhatsApp
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2">
+                    <form class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-300 mb-1">Name</label>
+                            <input type="text" id="name" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500 text-white">
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-300 mb-1">Email</label>
+                            <input type="email" id="email" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500 text-white">
+                        </div>
+                        
+                        <div>
+                            <label for="subject" class="block text-sm font-medium text-gray-300 mb-1">Subject</label>
+                            <input type="text" id="subject" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500 text-white">
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-300 mb-1">Message</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500 text-white"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary px-8 py-3 rounded-full font-medium text-lg w-full">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 px-6 bg-gray-950">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <a href="#" class="text-2xl font-bold text-pink-500">Hoor<span class="text-white">Sleem</span></a>
+                    <p class="text-gray-400 mt-2">Data Analyst & Business Student</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-pink-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-pink-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-pink-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                        </svg>
+                    </a>
+                    <a href="https://wa.me/201225367105?text=Hi%20Hoor%2C%20I%27d%20love%20to%20work%20with%20you" class="text-gray-400 hover:text-pink-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-6.627-11.525c-5.297 0-9.589 4.292-9.589 9.589 0 1.915.566 3.7 1.537 5.195l-1.588 4.648 4.807-1.573c1.386.752 2.944 1.172 4.567 1.172 5.297 0 9.589-4.291 9.589-9.589 0-5.298-4.292-9.589-9.589-9.589z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-10 pt-6 text-center text-gray-400 text-sm">
+                © 2023 Hoor Sleem. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Mobile menu toggle (placeholder functionality)
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuButton = document.querySelector('.md\\:hidden');
+            // You would add click handler here for mobile menu
+            
+            // Simple animation for elements
+            const animateOnScroll = function() {
+                const elements = document.querySelectorAll('.project-card, .skill-card');
+                
+                elements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const screenPosition = window.innerHeight;
+                    
+                    if(elementPosition < screenPosition) {
+                        element.style.opacity = '1';
+                    }
+                });
+            };
+            
+            // Initialize with elements partially visible
+            animateOnScroll();
+            window.addEventListener('scroll', animateOnScroll);
+            
+            // Initially set opacity to 0 for animated elements
+            document.querySelectorAll('.project-card, .skill-card').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.6s ease, transform 0.3s ease';
+            });
+        });
+    </script>
+</body>
+</html>
